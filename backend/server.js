@@ -17,13 +17,20 @@ const deliveryRoutes = require("./routes/deliveryRoutes");
 
 const app = express();
 
-const allowedOrigins = [
+const defaultAllowedOrigins = [
   "http://localhost:3000",
   "http://localhost:3001",
   "http://localhost:3002",
   "http://localhost:5173",
   "https://vehicle-intelligent-system.vercel.app",
 ];
+
+const envAllowedOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+const allowedOrigins = [...new Set([...defaultAllowedOrigins, ...envAllowedOrigins])];
 
 const vercelProjectPattern =
   /^https:\/\/vehicle-intelligent-system(?:-[a-z0-9-]+)?\.vercel\.app$/i;
